@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from "react";
 import type { ReactNode } from "react";
+import "./DataTable.css";
 
 export type Column<T> = {
   key: string;
@@ -53,6 +54,22 @@ export function DataTable<T extends Record<string, any>>({
     }
   };
 
+  const SortIndicator = ({ column }: { column: Column<T> }) => {
+    if (!column.sortable) return null;
+
+    const isActive = sortKey === column.key;
+
+    return (
+      <span
+        className={
+          isActive ? "sort-indicator-active" : "sort-indicator-inactive"
+        }
+      >
+        {isActive ? (dir === "asc" ? "↑" : "↓") : "⇅"}
+      </span>
+    );
+  };
+
   return (
     <div>
       {loading ? (
@@ -67,17 +84,11 @@ export function DataTable<T extends Record<string, any>>({
                 <th
                   key={c.key}
                   onClick={() => handleHeaderClick(c)}
-                  style={{ cursor: c.sortable ? "pointer" : "default" }}
+                  className={c.sortable ? "sortable-header" : ""}
                 >
-                  <div
-                    style={{ display: "flex", gap: 8, alignItems: "center" }}
-                  >
+                  <div className="header-content">
                     <span>{c.header}</span>
-                    {c.sortable && sortKey === c.key && (
-                      <small style={{ color: "#6b7280" }}>
-                        {dir === "asc" ? "▲" : "▼"}
-                      </small>
-                    )}
+                    <SortIndicator column={c} />
                   </div>
                 </th>
               ))}
@@ -88,7 +99,7 @@ export function DataTable<T extends Record<string, any>>({
               <tr
                 key={idx}
                 onClick={() => onRowClick?.(r)}
-                style={{ cursor: onRowClick ? "pointer" : "default" }}
+                className={onRowClick ? "clickable-row" : ""}
               >
                 {columns.map((c) => (
                   <td key={c.key}>

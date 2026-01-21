@@ -1,0 +1,20 @@
+.app-container {
+  padding: var(--spacing-5);
+}
+
+.app-title {
+  margin-top: 0;
+}
+
+.actions-container {
+  display: flex;
+  gap: var(--spacing-3);
+}
+
+.app-grid {
+  margin-top: var(--spacing-4);
+}
+
+.form-submit {
+  margin-top: var(--spacing-2);
+}

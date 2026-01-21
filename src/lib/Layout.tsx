@@ -1,14 +1,15 @@
 import React from "react";
+import "./Layout.css";
 
 export const Layout: React.FC<React.PropsWithChildren<{}>> = ({ children }) => {
   return (
     <div className="layout-root">
       <aside className="layout-sidebar">
-        <div style={{ fontWeight: 700 }}>Admin</div>
-        <nav style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-          <a style={{ color: "#fff", textDecoration: "none" }}>Dashboard</a>
-          <a style={{ color: "#fff", textDecoration: "none" }}>Users</a>
-          <a style={{ color: "#fff", textDecoration: "none" }}>Settings</a>
+        <div className="layout-sidebar-title">Admin</div>
+        <nav className="layout-nav">
+          <a className="layout-nav-link">Dashboard</a>
+          <a className="layout-nav-link">Users</a>
+          <a className="layout-nav-link">Settings</a>
         </nav>
       </aside>
       <div className="layout-main">

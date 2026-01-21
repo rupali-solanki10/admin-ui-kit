@@ -1,0 +1,23 @@
+.sortable-header {
+  cursor: pointer;
+}
+
+.header-content {
+  display: flex;
+  gap: var(--spacing-2);
+  align-items: center;
+}
+
+.sort-indicator-inactive {
+  color: var(--color-neutral-300);
+  font-size: var(--font-size-xs);
+}
+
+.sort-indicator-active {
+  color: var(--color-neutral-500);
+  font-size: var(--font-size-xs);
+}
+
+.clickable-row {
+  cursor: pointer;
+}

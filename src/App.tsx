@@ -5,27 +5,28 @@ import { Input } from "./lib/Input";
 import { Grid } from "./lib/Grid";
 import { Layout } from "./lib/Layout";
 import Dashboard from "./demo/Dashboard";
+import "./App.css";
 
 export default function App() {
   return (
     <Layout>
-      <div style={{ padding: 20 }}>
-        <h1 style={{ marginTop: 0 }}>Admin UI Kit — Demo</h1>
+      <div className="app-container">
+        <h1 className="app-title">Admin UI Kit — Demo</h1>
         <Card>
           <h3>Quick actions</h3>
-          <div style={{ display: "flex", gap: 12 }}>
+          <div className="actions-container">
             <Button variant="primary">Primary</Button>
             <Button variant="secondary">Secondary</Button>
             <Button variant="ghost">Ghost</Button>
           </div>
         </Card>
 
-        <Grid columns={3} style={{ marginTop: 16 }}>
+        <Grid columns={3} className="app-grid">
           <Card>
             <h4>Form</h4>
             <Input label="Name" placeholder="Type name" />
             <Input label="Email" placeholder="you@example.com" />
-            <Button style={{ marginTop: 8 }}>Submit</Button>
+            <Button className="form-submit">Submit</Button>
           </Card>
 
           <Card>

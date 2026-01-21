@@ -1,20 +1,58 @@
 import React, { useEffect, useMemo, useState } from "react";
 import debounce from "lodash.debounce";
+import { SearchIcon } from "./SearchIcon";
 
 export interface SearchInputProps {
   placeholder?: string;
   onChange?: (value: string) => void;
   debounceMs?: number;
   defaultValue?: string;
+  className?: string; // Allow custom styling
+  inputProps?: React.InputHTMLAttributes<HTMLInputElement>; // Pass through input props
+  icon?: React.ReactNode; // Allow custom icons
+  value?: string; // Controlled value
+  onValueChange?: (value: string) => void; // Immediate change
+  onClear?: () => void;
+  showClearButton?: boolean;
+  containerProps?: React.HTMLAttributes<HTMLDivElement>; // Separate container control
+  iconPosition?: "left" | "right";
+  renderClearButton?: (onClear: () => void) => React.ReactNode;
 }
 
 export const SearchInput: React.FC<SearchInputProps> = ({
+  value: controlledValue,
   placeholder = "Search...",
   onChange,
+  onValueChange,
   debounceMs = 300,
   defaultValue = "",
+  className = "",
+  inputProps,
+  icon = <SearchIcon />,
+  onClear,
+  showClearButton = true,
 }) => {
-  const [value, setValue] = useState(defaultValue);
+  const [internalValue, setInternalValue] = useState(defaultValue);
+  const isControlled = controlledValue !== undefined;
+  const value = isControlled ? controlledValue : internalValue;
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const newValue = e.target.value;
+    if (!isControlled) {
+      setInternalValue(newValue);
+    }
+    onValueChange?.(newValue); // Immediate callback
+  };
+
+  const handleClear = () => {
+    const newValue = "";
+    if (!isControlled) {
+      setInternalValue(newValue);
+    }
+    onValueChange?.(newValue);
+    onChange?.(newValue);
+    onClear?.();
+  };
 
   // create a debounced callback once
   const debounced = useMemo(
@@ -28,36 +66,20 @@ export const SearchInput: React.FC<SearchInputProps> = ({
   }, [value, debounced]);
 
   return (
-    <div className="search-root">
-      <svg
-        className="search-icon"
-        viewBox="0 0 24 24"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M21 21l-4.35-4.35"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <circle
-          cx="11"
-          cy="11"
-          r="6"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
+    <div className={`search-root ${className}`.trim()}>
+      {icon}
       <input
         placeholder={placeholder}
         value={value}
-        onChange={(e) => setValue(e.target.value)}
+        onChange={handleChange}
         aria-label="search"
+        {...inputProps}
       />
+      {showClearButton && value && (
+        <button onClick={handleClear} aria-label="clear search">
+          ×
+        </button>
+      )}
     </div>
   );
 };
